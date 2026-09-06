@@ -13,7 +13,7 @@ The rules in one screen. Each links to the principle that explains what it cost.
 ## Do
 
 - **Keep logic in host-testable crates; hardware crates only wire.** → [[Small crates, small files]]
-- **Parse protocols with pure functions; do I/O elsewhere.** → [[Protocol pure, I/O separate]]
+- **Parse protocols with pure functions; do I/O elsewhere.** → [[Protocol pure, IO separate]]
 - **Convert units exactly once, at a named boundary.** → [[Convert units once at the boundary]]
 - **Put a watchdog on every actuator link.** → [[Every actuator link has a watchdog]]
 - **Verify without hardware first** — simulator, replay, fixtures. → [[Never gate CI on hardware]]

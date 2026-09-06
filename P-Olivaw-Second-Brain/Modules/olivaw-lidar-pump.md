@@ -29,4 +29,4 @@ Nothing for A1/A2 (same standard scan); express scan for A3/S-series is future w
 ## Connections
 
 - [[RPLIDAR C1 notes]] — the device behaviour it assumes
-- [[Protocol pure, I/O separate]] — why parsing has no UART in it
+- [[Protocol pure, IO separate]] — why parsing has no UART in it
