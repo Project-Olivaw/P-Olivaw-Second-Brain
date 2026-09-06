@@ -41,7 +41,7 @@ Start with [[Do and Don't]] — the rules — and [[Roadmap]] — where each pha
 
 ## Why things are the way they are
 
-- Decisions: [[2026-09-05 esp-hal no_std over ESP-IDF]] · [[2026-09-05 esp-hal 1.1 line, not 1.2]] · [[2026-09-05 BLE GATT over Bluetooth SPP]] · [[2026-09-05 Embedded rumqttd broker]] · [[2026-09-05 React dashboard plus rerun]] · [[2026-09-05 Per-mille text drive frames]] · [[2026-09-05 One repo per piece]]
+- Decisions: [[2026-09-05 esp-hal no_std over ESP-IDF]] · [[2026-09-05 esp-hal 1.1 line, not 1.2]] · [[2026-09-05 BLE GATT over Bluetooth SPP]] · [[2026-09-05 Embedded rumqttd broker]] · [[2026-09-05 React dashboard plus rerun]] · [[2026-09-05 Per-mille text drive frames]] · [[2026-09-05 One repo per piece]] · [[2026-09-06 Fleet-ops design language]]
 - Principles: see [[Do and Don't]]
 - Raw lessons waiting to be compiled: `Inbox/`
 
