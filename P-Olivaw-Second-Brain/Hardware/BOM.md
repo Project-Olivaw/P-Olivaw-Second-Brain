@@ -1,0 +1,35 @@
+---
+title: BOM
+type: hardware
+status: stable
+tags: [bom, parts]
+created: 2026-09-05
+updated: 2026-09-05
+source: [user's bench, un0038998/ESP32_Bluetooth_Car]
+---
+# BOM
+
+What is on the bench today and what each part is for. Prices and vendors are deliberately absent —
+they go stale; the roles do not.
+
+| Part | Role | Notes |
+| --- | --- | --- |
+| ESP32-WROOM-32D DevKit V1 (30-pin) | brain, BLE + Wi-Fi | Xtensa → `espup`; classic ESP32, not S3/C3 |
+| L298N dual H-bridge module | motor driver | remove the 5V-EN jumper at 3S, feed its +5 V from the buck |
+| 2× yellow TT gearmotors (3–6 V) | drive | no encoders → scan-matching-only odometry |
+| 3S LiPo 11.1 V 3300 mAh + XT60 | power | cell alarm on the balance lead, always |
+| Buck converter → 5.0 V, ≥ 2 A | 5 V rail for ESP32 + lidar | the L298N's onboard regulator is too weak for the C1 |
+| Resistors 100 kΩ + 22 kΩ, 100 nF | battery divider | 12.6 V → 2.27 V at GPIO34 |
+| ≥ 1000 µF electrolytic | at the L298N supply | stall spikes otherwise sag the rail |
+| RPLIDAR C1 (5 V, UART 460800) | lidar | XH2.54 5-pin: 5V, GND, TX, RX (+ motoctl unused) |
+| Chassis, wheels, caster, wires | | |
+
+## Later
+
+Jetson Nano + camera (own battery), motors with encoders, a second 5 V rail with a dedicated buck.
+
+## Connections
+
+- [[Pin map]] — where each wire lands
+- [[Power and the 3S pack]] — why the buck and the capacitor are not optional
+- [[RPLIDAR C1 notes]] — the lidar's own quirks
