@@ -1,0 +1,239 @@
+{
+  "main": {
+    "id": "81a6e872e7cfe1c9",
+    "type": "split",
+    "children": [
+      {
+        "id": "65257ecfc2ad1f6f",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "9b1a3d26ad7f19db",
+            "type": "leaf",
+            "state": {
+              "type": "empty",
+              "state": {},
+              "icon": "lucide-file",
+              "title": "New tab"
+            }
+          }
+        ]
+      },
+      {
+        "id": "2c2da87408985697",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "62e73c3fe281e014",
+            "type": "leaf",
+            "state": {
+              "type": "graph",
+              "state": {},
+              "icon": "lucide-git-fork",
+              "title": "Graph view"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "50a323479fb925a1",
+    "type": "split",
+    "children": [
+      {
+        "id": "7b20065955ad080c",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "d903bf52188dfa48",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "ef8e7a2227ec0344",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "7e74d29aa51f83a4",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "e794e5fd430d1073",
+    "type": "split",
+    "children": [
+      {
+        "id": "bdb69989a10f56f2",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "8ec084e13d0f022a",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks"
+            }
+          },
+          {
+            "id": "9bcbb404ccb491e7",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links"
+            }
+          },
+          {
+            "id": "0a5d9c28b315fcf7",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "fdb3b359b5803aed",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "All properties"
+            }
+          },
+          {
+            "id": "cd7b70f1233f8c94",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "bases:Create new base": false
+    }
+  },
+  "active": "9b1a3d26ad7f19db",
+  "lastOpenFiles": [
+    "Decisions/2026-09-06 Fleet-ops design language.md",
+    "Inbox/2026-09-05 Build-out lessons.md",
+    "Decisions/2026-09-05 One repo per piece.md",
+    "Decisions/2026-09-05 Per-mille text drive frames.md",
+    "Decisions/2026-09-05 React dashboard plus rerun.md",
+    "Decisions/2026-09-05 Embedded rumqttd broker.md",
+    "Decisions/2026-09-05 BLE GATT over Bluetooth SPP.md",
+    "Decisions/2026-09-05 esp-hal 1.1 line, not 1.2.md",
+    "Decisions/2026-09-05 esp-hal no_std over ESP-IDF.md",
+    "Principles/Protocol pure, IO separate.md",
+    "Principles/The runbook wins.md",
+    "Principles/Cap duty on a 3S pack.md",
+    "Principles/Secrets never in git.md",
+    "Principles/Every actuator link has a watchdog.md",
+    "Principles/Convert units once at the boundary.md",
+    "Principles/Never gate CI on hardware.md",
+    "Principles/Small crates, small files.md",
+    "Playbooks/Add a new vehicle.md",
+    "Playbooks/Add a sensor task to the firmware.md",
+    "Playbooks/Record and replay a session.md",
+    "Playbooks/Run the hub and dashboard with the simulator.md",
+    "Playbooks/Phase 1 bring-up checklist.md",
+    "Playbooks/Flash and monitor the car.md",
+    "Playbooks/Set up the ESP toolchain.md",
+    "Modules/Hub ingest and SLAM worker.md",
+    "Modules/olivaw-board-esp32.md",
+    "Inbox",
+    "Decisions",
+    "Principles",
+    "Playbooks",
+    "Modules",
+    "Hardware",
+    "Systems",
+    "_meta/templates",
+    "_meta",
+    "mermaid-diagram-2026-09-05-190038.png"
+  ]
+}
