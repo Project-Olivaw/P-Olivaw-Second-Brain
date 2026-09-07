@@ -13,6 +13,19 @@ source: [olivaw-lidar/documentation, olivaw-lidar-pump]
 12 m range. The motor is internal and starts with `SCAN` — there is no PWM pin to drive, unlike the
 A-series; `SetMotorPwm` is a no-op for it.
 
+## The cable (XH2.54-5P, from the lead's own colours)
+
+| Wire | Pin | Goes to |
+| --- | --- | --- |
+| red | VCC | 5 V rail from the buck (not the L298N 5V pin) |
+| yellow | TX (lidar → you) | ESP32 **GPIO27** (UART1 RX) |
+| green | RX (you → lidar) | ESP32 **GPIO25** (UART1 TX) |
+| black | GND | common ground |
+| (5th) | MOTOCTL | unused on the C1, leave open |
+
+3.3 V TTL on both sides, no level shifter. Spin-up pulls ~0.5 A for a second; put 470–1000 µF
+across VCC/GND at the lidar plug.
+
 ## The stream
 
 `0xA5 0x20` (SCAN) → a 7-byte response descriptor → endless 5-byte nodes
