@@ -16,9 +16,15 @@ limiter, dashboard slider) so you can raise it deliberately, never by accident.
 
 ## Rails
 
+**Phase 1 as built (2026-09-07, the reference video's wiring):** battery → L298N 12V; the L298N's
+own 5V pin (jumper on) → ESP32 VIN; no buck, no divider. Works for BLE driving. The 78M05 on the
+L298N runs warm at 12.6 V and cannot also feed the lidar, so the rails below are the target once the
+C1 arrives.
+
+
 - **Motor rail**: battery → switch → ≥1000 µF → L298N +12V.
 - **5 V rail**: battery → buck (5.0 V, ≥ 2 A) → ESP32 VIN, L298N +5V (jumper removed), RPLIDAR C1 (230 mA typical, more on spin-up).
-- Powering the DevKit over USB *and* VIN at once is fine on DevKit V1 (it has the diode); don't rely on the L298N's onboard 78M05 for anything.
+- **USB rule:** never have the L298N 5V → VIN wire and the USB cable connected at the same time. Flash with the battery off; for a monitored drive, pull the 5V wire off VIN, keep USB, connect the battery to the L298N only; untethered, USB out and the 5V wire back on.
 
 ## Sensing
 

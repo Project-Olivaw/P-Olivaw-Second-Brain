@@ -35,7 +35,7 @@ Start with [[Do and Don't]] — the rules — and [[Roadmap]] — where each pha
 
 ## Doing things
 
-- [[Set up the ESP toolchain]] → [[Flash and monitor the car]] → [[Phase 1 bring-up checklist]]
+- [[Set up the ESP toolchain]] → [[Flash and monitor the car]] → [[Phase 1 bring-up checklist]] → [[Add the battery divider]]
 - [[Run the hub and dashboard with the simulator]] · [[Record and replay a session]]
 - [[Add a sensor task to the firmware]] · [[Add a new vehicle]]
 

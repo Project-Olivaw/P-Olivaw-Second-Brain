@@ -24,4 +24,5 @@ Raw, from the session that built phases 1–6 (all without hardware). Compiled w
 - **TypeScript 6 deprecates `baseUrl`**; use `paths` relative to the tsconfig.
 - **The Grisú contrast test caught two light-scheme tokens** (accent-on-white 3.9, warn-on-paper 2.8); compute WCAG ratios before choosing a hex.
 - **rumqttd 0.20** config is easiest built as a TOML string and `toml::from_str::<rumqttd::Config>`; v5 and v4 listeners are separate maps.
+- **2026-09-07 first flash on hardware:** boot clean, BLE advertising in < 1 s, 107 KB heap free after BLE init. A floating GPIO34 read 0 mV (not noise), so the "unwired divider" guard is the right shape. macOS bash 3.2 treats an empty array as unbound under `set -u`; scripts avoid arrays.
 - **olivaw-slam** has no odometry input at the `Slam` level, but `ScanToMapMatcher::match_scan` takes an initial guess — the hook for an odometry prior. → [[Roadmap]].
