@@ -27,21 +27,22 @@ Start with [[Do and Don't]] — the rules — and [[Roadmap]] — where each pha
 
 ## The hardware
 
-- [[BOM]] · [[Pin map]] · [[Wiring diagram]] · [[Power and the 3S pack]] · [[RPLIDAR C1 notes]]
+- [[BOM]] · [[Pin map]] · [[Wiring diagram]] · [[Power and the 3S pack]] · [[RPLIDAR C1 notes]] · [[Jansen walker|POTRO]]
 
 ## The reusable modules
 
-- [[olivaw-proto]] · [[olivaw-drive]] · [[olivaw-battery]] · [[olivaw-lidar-pump]] · [[olivaw-board-esp32]] · [[Hub ingest and SLAM worker]]
+- [[Lazaro]] (P12, the RL get-up robot) · [[olivaw-proto]] · [[olivaw-drive]] · [[olivaw-battery]] · [[olivaw-lidar-pump]] · [[olivaw-board-esp32]] · [[Hub ingest and SLAM worker]]
 
 ## Doing things
 
 - [[Set up the ESP toolchain]] → [[Flash and monitor the car]] → [[Phase 1 bring-up checklist]] → [[Add the battery divider]]
 - [[Run the hub and dashboard with the simulator]] · [[Record and replay a session]]
-- [[Add a sensor task to the firmware]] · [[Add a new vehicle]]
+- [[Add a sensor task to the firmware]] · [[Add a new vehicle]] · [[Document and film a robot]]
+- [[Robots designed before the build]] — estel (formerly pendulo), olivaw-drone, zancudo, olivaw-rover: what exists and what to distrust first
 
 ## Why things are the way they are
 
-- Decisions: [[2026-09-05 esp-hal no_std over ESP-IDF]] · [[2026-09-05 esp-hal 1.1 line, not 1.2]] · [[2026-09-05 BLE GATT over Bluetooth SPP]] · [[2026-09-05 Embedded rumqttd broker]] · [[2026-09-05 React dashboard plus rerun]] · [[2026-09-05 Per-mille text drive frames]] · [[2026-09-05 One repo per piece]] · [[2026-09-06 Fleet-ops design language]]
+- Decisions: [[2026-09-05 esp-hal no_std over ESP-IDF]] · [[2026-09-05 esp-hal 1.1 line, not 1.2]] · [[2026-09-05 BLE GATT over Bluetooth SPP]] · [[2026-09-05 Embedded rumqttd broker]] · [[2026-09-05 React dashboard plus rerun]] · [[2026-09-05 Per-mille text drive frames]] · [[2026-09-05 One repo per piece]] · [[2026-09-06 Fleet-ops design language]] · [[2026-11-27 Fixed-point policies on the S2]]
 - Principles: see [[Do and Don't]]
 - Raw lessons waiting to be compiled: `Inbox/`
 

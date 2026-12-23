@@ -4,7 +4,7 @@ type: hardware
 status: stable
 tags: [bom, parts]
 created: 2026-09-05
-updated: 2026-09-05
+updated: 2026-12-03
 source: [user's bench, un0038998/ESP32_Bluetooth_Car]
 ---
 # BOM
@@ -26,7 +26,21 @@ they go stale; the roles do not.
 
 ## Later
 
-Jetson Nano + camera (own battery), motors with encoders, a second 5 V rail with a dedicated buck.
+Motors with encoders, and a second 5 V rail with a dedicated buck.
+
+### Ordered 2026-12-03, not yet on the bench
+
+| Part | Role | Notes |
+| --- | --- | --- |
+| 2× OVONIC LiPo 3S 11.1 V 2200 mAh 95C, XT60 | the second rail | one pack for the ESP32 + motors, one for the Jetson — motor stall spikes must not sag the Jetson's rail |
+| ORBBEC Astra Pro RGB-D (0.6–8 m) | 3D mapping beside the C1 | structured light, indoor only; depth computed on-camera, so the Nano just receives frames |
+
+The Astra Pro speaks the **OpenNI** protocol, which OrbbecSDK v2 dropped. That does not matter here
+because the driver will be ours in Rust — but it means there is no vendor SDK to fall back on. Its
+RGB stream **is** plain UVC, so colour comes up cheaply; depth is the real work.
+
+A depth camera does **not** improve 2D SLAM — the C1 sweeps 360°, the Astra sees ~87°. What it adds
+is obstacles outside the lidar plane, dense 3D maps, and visual loop-closure features.
 
 ## Connections
 
