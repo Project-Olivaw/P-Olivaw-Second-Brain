@@ -4,7 +4,7 @@ type: note
 status: draft
 tags: [simulation, telemetry, log]
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-25
 source: [olivaw-twin]
 ---
 # Simulation and telemetry build log
@@ -78,3 +78,46 @@ each side, so it loses about one layer height of diameter (0.28 mm here). A hole
 So the 623ZZ, flat in the leg bars, gets 10.15 mm. That one is reasoning, not a measurement: the first
 leg bar is its test. The first reasoning (a fixed loss per wall, 10.20 mm) was wrong and was caught by
 slicing the gauge and looking at it.
+
+**2026-12-25, public.** `olivaw-twin` is on GitHub with a green CI, and `olivaw-fw` has a green CI for the first
+time. All nine robots are in it: POTRO, ESTEL, rover, car, Zancudo, Lazaro, Sesame, both drones, and
+their own control code runs in the loop wherever it exists. What the CI needed: `packageManager` in
+`package.json`, the Rust version pinned, sibling repos checked out inside the workspace, and tests that skip and
+say why when a robot's repo is not there. **Only a clean clone shows that**: on the Mac the neighbours are always
+there.
+
+- **Mistake caught:** the simulator wrote each command one control step (20 ms) before it took effect. A
+  test had hidden it by shifting the trace. Replaying a run with the true numbers must leave a gap of exactly
+  zero: that is now a test.
+- **Mistake caught:** the "slippery floor" of POTRO changed nothing. MuJoCo takes the larger friction of the two
+  bodies that touch, so the foot decided. A scenario needs a test that it changes something.
+- **Trap:** hard contacts give the wrong slip; a tyre has to sink about 0.4 mm. MuJoCo 4.2.0 ignores `solmix`.
+- **Trap:** a 100 Hz log misses the peaks of torque. Work them out inside the simulator.
+
+**2026-12-25, POTRO one tooth back.** The fix is in the parameters, the manual, the figure, the simulation and
+the video: [[Jansen walker|POTRO]].
+
+- **Mean torque hides what stops a robot.** In step it needs 36 mNm on average, but 110 at the hardest moment of
+  a turn, more than the motors have. The margin that counts is against the hardest moment.
+- **A setting that can be put on the wrong way round needs a rule that cannot.** "Turn the rear axle back" depends
+  on which end is the front. "Dots outwards" does not. Wrong by one tooth the other way is worse than no fix.
+- **A number from one run is not settled.** 43 mNm was the first turn, with the start in it; settled it is 45.
+
+**2026-12-25, what the simulations say about the other robots.** All simulated. No firmware was changed.
+
+| Robot | Found | First thing to measure |
+| --- | --- | --- |
+| Both drones | Waiting armed on the floor **with the stick part open** winds up the rate integral: with a sensor offset of 0.02 g, 13 to 28 degrees of tilt at take-off after 5 s. Stick at zero: nothing | offsets on a level table, turned half a turn |
+| olivaw-drone | Arms without a battery reading, and then has no low-battery failsafe. The minidrone refuses | pack voltage at rest and in a tethered hover |
+| olivaw-drone | The battery check sees the pack at rest, the failsafe sees it under load: a pack resting at 3.60 V arms and comes down 4 s later | the same |
+| Both drones | A lost link above about 0.5 m ends in a fall; a dead motor is not noticed; hands off, about 6 m of drift in 8 s, so "three metres clear" is short | thrust of one motor on a scale, with volts and amps |
+| Minidrone | The guessed thrust and the guessed motor do not fit together: one of them is wrong | the same |
+| olivaw-rover | Rolls away on a slope when the link dies; does not notice spinning wheels; below about 12.0 V it cannot reach 500 mm/s | motor speed at three voltages |
+| ESTEL | Driving needs about 0.15 Nm from each motor (the assumed one gives 0.377). At 0.10 the default controller, LQR, falls when pushed; PID holds | motor torque at the real current |
+| Olivaw car | Needs more than 30 % stick to turn on the spot, because of the caster | duty at which each wheel starts |
+| Sesame | Ten cycles of the forward walk turn it about 53 degrees to the left (34 to 113 over 24 robots). It is in the gait table | the same walk on the floor |
+| Lazaro | The get-up succeeds in 93.2 % of cases, as its README says since the CAD | servo torque and speed |
+| Zancudo | Agrees with its own older simulator within 1 % | servo torque and speed |
+
+**Before a drone flies:** open the stick only when you mean to take off, and never fly olivaw-drone when its
+battery reading is missing. Those are workarounds; the firmware still has to be changed.
