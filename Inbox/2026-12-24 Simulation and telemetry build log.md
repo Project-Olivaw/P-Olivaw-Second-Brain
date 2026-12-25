@@ -183,6 +183,14 @@ shaft fits its socket as drawn.
 - **Between two sizes, take the one with the cheaper mistake.** A loose bearing costs a drop of glue, a tight one a new
   part.
 
+**2026-12-25, the first joint.** POTRO's pivot test has its insert, washer and screw, and the ring turns. The video showed more
+than the hand felt: light under the screw's head and a slit of about 0.85 mm where the design has 0.4 to 0.6.
+
+- **"It turns" is half a test.** A loose screw makes any pivot turn. A fit test needs a sign that the screw is down: no light
+  under its head.
+- **A part of known size in the picture is a ruler.** The ring is 4 mm thick, so the slit could be measured in pixels, to about 0.15 mm.
+- **Film every fit test from the side.** It costs nothing and it can be measured afterwards.
+
 ## Where things stand (2026-12-25)
 
 | Thing | State |
@@ -193,8 +201,10 @@ shaft fits its socket as drawn.
 | POTRO one tooth back | in every document, not tried on a robot |
 | 623ZZ seat, 10.30 mm | between two sizes tried on the gauge; the first bar j shows it: `potro/hardware/print/orange-pla/first-bar-j.3mf`, 11 minutes |
 | Motor shaft socket of POTRO | fits |
+| Pivot of POTRO's legs | turns; its play is judged once the screw is all the way down |
+| Orange parts of the first leg | printed, not assembled |
 | Drone firmware problems | fixed in simulation, compiled, never flashed |
 | Rover firmware problems | fixed in simulation, compiled, never flashed |
 
-**Next, in this order:** print `fit_pivot`, the first bar j and `fit_bearing`; put the lever on the scale; build POTRO to its first
+**Next, in this order:** push a 623ZZ into the first bar j, tighten the pivot, fold the first leg on the bench; print `fit_bearing`; put the lever on the scale; build POTRO to its first
 run; run the A-B-A test of `potro/docs/bench`; record it with `twin record` and lay it over the simulation.

@@ -4,7 +4,7 @@ type: playbook
 status: stable
 tags: [docs, manual, video, makerkit]
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-25
 source: [olivaw-makerkit/README.md, olivaw-makerkit/docs/method.md]
 ---
 # Document and film a robot
@@ -34,6 +34,7 @@ manual finds design mistakes on paper and the build is filmed once, from a shot 
 
 ## Connections
 
+- [[Edit a short video from phone clips]]: for the clips made on the way, for social media.
 - [[Jansen walker|POTRO]] (the Jansen-linkage walker): the first robot documented this way; the kit was extracted from it.
 - [[Lazaro]]: the second, which proved the kit works on a different robot.
 - [[Add a new vehicle]]: the code side of starting a robot; this note is the documentation side.

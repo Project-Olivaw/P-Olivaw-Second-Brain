@@ -37,7 +37,7 @@ Start with [[Do and Don't]] — the rules — and [[Roadmap]] — where each pha
 
 - [[Set up the ESP toolchain]] → [[Flash and monitor the car]] → [[Phase 1 bring-up checklist]] → [[Add the battery divider]]
 - [[Run the hub and dashboard with the simulator]] · [[Record and replay a session]]
-- [[Add a sensor task to the firmware]] · [[Add a new vehicle]] · [[Document and film a robot]]
+- [[Add a sensor task to the firmware]] · [[Add a new vehicle]] · [[Document and film a robot]] · [[Edit a short video from phone clips]]
 - [[Simulate, record, correct]]: before and after every first movement
 - [[Robots designed before the build]] — estel (formerly pendulo), olivaw-drone, zancudo, olivaw-rover: what exists and what to distrust first
 
