@@ -103,7 +103,8 @@ the video: [[Jansen walker|POTRO]].
   on which end is the front. "Dots outwards" does not. Wrong by one tooth the other way is worse than no fix.
 - **A number from one run is not settled.** 43 mNm was the first turn, with the start in it; settled it is 45.
 
-**2026-12-25, what the simulations say about the other robots.** All simulated. No firmware was changed.
+**2026-12-25, what the simulations say about the other robots.** All simulated. This is what was found; what was
+changed because of it is further down.
 
 | Robot | Found | First thing to measure |
 | --- | --- | --- |
@@ -119,15 +120,68 @@ the video: [[Jansen walker|POTRO]].
 | Lazaro | The get-up succeeds in 93.2 % of cases, as its README says since the CAD | servo torque and speed |
 | Zancudo | Agrees with its own older simulator within 1 % | servo torque and speed |
 
-**Before a drone flies:** open the stick only when you mean to take off, and never fly olivaw-drone when its
-battery reading is missing. Those are workarounds; the firmware still has to be changed.
+**Before a drone flies:** the firmware has been changed since (below). Still true: five clear metres all round, a level
+calibration on a level table first, and STOP is a decision made before take-off.
 
 **2026-12-25, bearing seats everywhere.** POTRO's keel has 22.25 mm (measured), its leg bars and both drones'
-uprights 10.15 mm (estimated). One number in `params.toml` and `hardware/cad/seats.sh` renew the parts and the print
+uprights 10.15 mm (estimated; 10.30 since the gauge, below). One number in `params.toml` and `hardware/cad/seats.sh` renew the parts and the print
 files. The rule for any robot is in the makerkit: a hole on its side loses about one layer height of diameter.
 
 - **Check what an agent says before it goes into a public note.** Its report was right; a summary of it had turned
   "one drone arms without a battery reading" into "both". Reading the firmware took a minute.
+
+**2026-12-25, both drones' firmware changed.** Simulated from end to end, compiled for the chips, never flashed. The
+worked numbers are in `docs/derivations/05-floor.md` (olivaw-drone) and `08-floor.md` (minidrone); the code is one
+module, `drone-control/src/lift.rs`, that both use.
+
+| | Before | Now |
+| --- | --- | --- |
+| Take-off after 5 s on the floor with the stick part open | up to 31 degrees of tilt | under 6 |
+| Link lost, hovering at 1 m | lands at 2.8 to 3.7 m/s | 1.2 to 1.3 |
+| Link lost at 3 m | 5.9 to 6.8 m/s | 2.1 to 2.2 |
+| Link lost while climbing | 6.6 to 8.1 m/s | 1.7 to 1.8 |
+| Pack at 3.61 V at rest | takes off, brought down after 3 to 26 s | refused; it needs 3.75 V |
+| No battery reading | olivaw-drone armed | refused, and in the air it comes down |
+| Level calibration | minidrone only | both |
+
+- **The price is distance.** A soft landing takes three seconds longer in the air, and nothing measures where it
+  goes: 1 to 5 m from a hover, up to 8 from a bank.
+- **Try a failsafe in the worst moment, not in a hover.** The first version worked in every hover and climbed another
+  6.8 m when the link was lost in a climb, because the mean throttle of a climb is not the hover throttle.
+- **Two seeds hid what ten showed.** One in ten climbs still ended at 4 to 6 m/s, from the accelerometer's own error. A
+  sensor that lies still must read 1 g, so that error can be learned before every flight. Nothing to measure by hand.
+- **A detector that cannot tell two cases apart is worse than none.** "It stands on the floor and cannot turn" looks to
+  the gyro exactly like a drone with its battery off centre. The rule that works uses a fact instead: to leave the floor
+  the throttle has to go higher than it has been.
+- **A limit for a battery belongs to a load.** At rest and in flight are two numbers, 0.4 V apart.
+- **Cannot be fixed in the firmware:** the drift (no position sensor) and the guessed thrust and motor of the minidrone
+  that do not fit together (one motor on a scale). A dead motor is left to the tilt rule: it stops the others after a
+  quarter of a second, and a detector would win a tenth.
+
+**2026-12-25, the rover's firmware changed.** Simulated over ten seeds, compiled for the chip, never flashed. Worked
+numbers in `olivaw-rover/docs/derivations/07-holding-and-slip.md`.
+
+| | Before | Now |
+| --- | --- | --- |
+| Link lost on a 15 degree slope | rolls 1.4 m, off the ramp | 55 mm, then creeps at 19 mm/s |
+| Wedged in a curve, wheels turning | no fault, 865 mm wrong after 5 s | stops with fault 32, 294 mm wrong |
+| A curve at 11.4 V | keeps 14 % of its curvature | keeps all of it, slower |
+
+- **A stopped motor should be shorted, not released.** It costs no current and brakes by itself. The exception is after an
+  over-current: a closed switch could be part of the short.
+- **Judge slip by distance, not by time.** A limit of 0.6 s was a false alarm in 17 % of honest curves over an edge,
+  because the edge of a ramp is as long at any speed and not as short.
+- **Not solved:** four wheels spinning straight against a wall (gyro and current cannot tell), and rolling away after a
+  reset or an over-current above about 8.7 degrees.
+
+**2026-12-25, second real number.** The small bearing, on its own gauge, orange PLA+, hole flat on the bed: 10.10 mm
+does not go in, 10.25 is tight, 10.40 is loose. The seat becomes 10.30 mm in POTRO and in both drones. The motor's
+shaft fits its socket as drawn.
+
+- **The reasoning was wrong and ten minutes of printing showed it.** A flat hole has no layer steps, but a small one
+  still loses about 0.2 mm to the bead on its tight curve. 10.15 would almost certainly have been too tight, in eight places.
+- **Between two sizes, take the one with the cheaper mistake.** A loose bearing costs a drop of glue, a tight one a new
+  part.
 
 ## Where things stand (2026-12-25)
 
@@ -137,8 +191,10 @@ files. The rule for any robot is in the makerkit: a hole on its side loses about
 | Recorder and viewer | done, tried only with simulated robots |
 | POTRO telemetry (`olivaw-fw`, features `twin` and `potro`) | compiles, never flashed |
 | POTRO one tooth back | in every document, not tried on a robot |
-| 623ZZ seat, 10.15 mm | not tried: `potro/hardware/print/orange-pla/first-bar-j.3mf`, 11 minutes |
-| Drone and rover firmware problems | written down above, not fixed |
+| 623ZZ seat, 10.30 mm | between two sizes tried on the gauge; the first bar j shows it: `potro/hardware/print/orange-pla/first-bar-j.3mf`, 11 minutes |
+| Motor shaft socket of POTRO | fits |
+| Drone firmware problems | fixed in simulation, compiled, never flashed |
+| Rover firmware problems | fixed in simulation, compiled, never flashed |
 
-**Next, in this order:** print the first bar j and `fit_bearing`; put the lever on the scale; build POTRO to its first
+**Next, in this order:** print `fit_pivot`, the first bar j and `fit_bearing`; put the lever on the scale; build POTRO to its first
 run; run the A-B-A test of `potro/docs/bench`; record it with `twin record` and lay it over the simulation.
