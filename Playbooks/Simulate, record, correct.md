@@ -27,7 +27,8 @@ is what to do and why in that order.
 
 Print a short gauge with three sizes, with the material and the orientation of the real part, try the
 real component, and take the smallest that fits well. First case: a 627ZZ in black PETG needs a
-22.25 mm hole in the model.
+22.25 mm hole in the model when the hole is printed on its side with 0.28 mm layers, because the layer
+steps eat about one layer height of diameter. A flat hole needs less.
 
 ## Connections
 

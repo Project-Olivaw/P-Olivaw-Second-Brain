@@ -72,6 +72,9 @@ chains one tooth back lowers that to about 12, for free. `potro/docs/design/2026
   and a threshold that slow robots sit right on. Now 80 robots, and the share always has its error.
 
 **2026-12-25, first real number.** Bearing gauge, black PETG, a real 627ZZ: 22.10 mm no, 22.25 mm
-right, 22.40 mm hard to start and then fine. The seat becomes 22.25 mm. The 623ZZ is
-not measured: 10.20 mm by reasoning (a printed hole loses mostly a fixed amount, not a proportion), and
-the first leg bar is its test.
+right, 22.40 mm hard to start and then fine. The seat becomes 22.25 mm. Why so
+much: a hole printed on its side is cut into layers, and their corners reach in by up to half a layer on
+each side, so it loses about one layer height of diameter (0.28 mm here). A hole printed flat does not.
+So the 623ZZ, flat in the leg bars, gets 10.15 mm. That one is reasoning, not a measurement: the first
+leg bar is its test. The first reasoning (a fixed loss per wall, 10.20 mm) was wrong and was caught by
+slicing the gauge and looking at it.
