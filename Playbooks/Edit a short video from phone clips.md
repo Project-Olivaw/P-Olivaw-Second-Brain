@@ -27,7 +27,7 @@ repository. A second Claude Code session does this, so that the one that builds 
 - One idea per cut, 0.7 to 2 seconds. Slow down only for the one moment that matters.
 - Close: the part, not the desk.
 - One honest mistake stays in.
-- Under 25 seconds. The first edit went from 82 s to 20.7 s.
+- Under 25 seconds. The first edit went from 82 s to 19.9 s.
 
 ## Traps
 
