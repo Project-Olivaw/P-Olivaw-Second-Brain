@@ -121,3 +121,24 @@ the video: [[Jansen walker|POTRO]].
 
 **Before a drone flies:** open the stick only when you mean to take off, and never fly olivaw-drone when its
 battery reading is missing. Those are workarounds; the firmware still has to be changed.
+
+**2026-12-25, bearing seats everywhere.** POTRO's keel has 22.25 mm (measured), its leg bars and both drones'
+uprights 10.15 mm (estimated). One number in `params.toml` and `hardware/cad/seats.sh` renew the parts and the print
+files. The rule for any robot is in the makerkit: a hole on its side loses about one layer height of diameter.
+
+- **Check what an agent says before it goes into a public note.** Its report was right; a summary of it had turned
+  "one drone arms without a battery reading" into "both". Reading the firmware took a minute.
+
+## Where things stand (2026-12-25)
+
+| Thing | State |
+| --- | --- |
+| Simulations of nine robots | done, green, public |
+| Recorder and viewer | done, tried only with simulated robots |
+| POTRO telemetry (`olivaw-fw`, features `twin` and `potro`) | compiles, never flashed |
+| POTRO one tooth back | in every document, not tried on a robot |
+| 623ZZ seat, 10.15 mm | not tried: `potro/hardware/print/orange-pla/first-bar-j.3mf`, 11 minutes |
+| Drone and rover firmware problems | written down above, not fixed |
+
+**Next, in this order:** print the first bar j and `fit_bearing`; put the lever on the scale; build POTRO to its first
+run; run the A-B-A test of `potro/docs/bench`; record it with `twin record` and lay it over the simulation.
