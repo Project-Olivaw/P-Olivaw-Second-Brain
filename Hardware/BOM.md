@@ -4,7 +4,7 @@ type: hardware
 status: stable
 tags: [bom, parts]
 created: 2026-09-05
-updated: 2026-12-03
+updated: 2026-12-25
 source: [user's bench, un0038998/ESP32_Bluetooth_Car]
 ---
 # BOM
@@ -23,6 +23,23 @@ they go stale; the roles do not.
 | ≥ 1000 µF electrolytic | at the L298N supply | stall spikes otherwise sag the rail |
 | RPLIDAR C1 (5 V, UART 460800) | lidar | XH2.54 5-pin: 5V, GND, TX, RX (+ motoctl unused) |
 | Chassis, wheels, caster, wires | | |
+
+## Filament
+
+All ELEGOO, 1.75 mm. PETG goes wherever there is heat or load. PLA softens near 55 to 60 C, so it stays away from bulbs, motors and drivers.
+
+| Material | Colour | Amount | On 2026-12-25 |
+| --- | --- | --- | --- |
+| PETG | black | 2 kg | on the bench |
+| PETG | red | 1 kg | on the bench |
+| Rapid PETG | white | 4 kg | on the bench |
+| PLA+ | white | 2 kg | on the bench |
+| PLA+ | black | 2 kg | on the bench |
+| PLA+ | orange | 2 kg | on the bench |
+| Matte PLA | sunshine yellow | 1 kg | on the bench |
+| Matte PLA | ice blue | 1 kg | due 31 December |
+| PLA | brown | 1 kg | due 30 December |
+| TPU 95A | black | 1 kg | on the bench |
 
 ## Later
 
