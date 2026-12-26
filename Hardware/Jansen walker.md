@@ -6,12 +6,12 @@ status: draft
 tags: [walker, linkage, tt-motor, cad]
 created: 2026-12-08
 updated: 2026-12-25
-source: [potro/README.md, potro/hardware/params.toml, potro/docs/design/2026-12-foot-scrub.md, inspo/linkage.mp4]
+source: [potro/README.md, potro/hardware/params.toml, potro/docs/design/2026-12-foot-scrub.md]
 ---
 # P.O.T.R.O.
 
 POTRO, called the Jansen walker until 2026-12-23 (model code PTR-4): a four-leg Jansen-linkage walker driven by two dual-shaft TT motors and two printed chains,
-reverse engineered from a video and kept in `potro/`. As of 2026-12-25 the CAD, the manual, the print files
+designed around parts that were on the bench and kept in `potro/`. As of 2026-12-25 the CAD, the manual, the print files
 and the simulation exist, the bearing gauge is printed and measured, and the robot is not built.
 Version 1 walks forward and reverse only; steering is a planned version 2.
 
