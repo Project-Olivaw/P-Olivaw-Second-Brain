@@ -31,7 +31,7 @@ Start with [[Do and Don't]] — the rules — and [[Roadmap]] — where each pha
 
 ## The reusable modules
 
-- [[olivaw-twin]] (simulate, record and compare any robot) · [[Lazaro]] (P12, the RL get-up robot) · [[olivaw-proto]] · [[olivaw-drive]] · [[olivaw-battery]] · [[olivaw-lidar-pump]] · [[olivaw-board-esp32]] · [[Hub ingest and SLAM worker]]
+- [[olivaw-twin]] (simulate, record and compare any robot) · [[buho]] (B.U.H.O., the USB desk owl and its SDK) · [[Lazaro]] (P12, the RL get-up robot) · [[olivaw-proto]] · [[olivaw-drive]] · [[olivaw-battery]] · [[olivaw-lidar-pump]] · [[olivaw-board-esp32]] · [[Hub ingest and SLAM worker]]
 
 ## Doing things
 
@@ -56,4 +56,5 @@ Start with [[Do and Don't]] — the rules — and [[Roadmap]] — where each pha
 | `olivaw-hub` | broker + SLAM + API | `cargo test && cargo clippy --all-targets` |
 | `olivaw-dashboard` | React ops view | `pnpm verify` |
 | `olivaw-twin` | simulator, recorder, viewer for every robot | `scripts/verify.sh` |
+| `buho` | USB desk owl: body, firmware, daemon, SDK | `scripts/verify.sh` |
 | `olivaw-lidar` / `olivaw-slam` / `olivaw-cli` | the older libraries the above build on | their own READMEs |
