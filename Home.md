@@ -31,7 +31,7 @@ Start with [[Do and Don't]] — the rules — and [[Roadmap]] — where each pha
 
 ## The reusable modules
 
-- [[olivaw-twin]] (simulate, record and compare any robot) · [[buho]] (B.U.H.O., the USB desk owl and its SDK) · [[Lazaro]] (P12, the RL get-up robot) · [[olivaw-proto]] · [[olivaw-drive]] · [[olivaw-battery]] · [[olivaw-lidar-pump]] · [[olivaw-board-esp32]] · [[Hub ingest and SLAM worker]]
+- [[olivaw-twin]] (simulate, record and compare any robot) · [[buho]] (B.U.H.O., the USB desk owl and its SDK) · [[vigia]] (its small sibling: one servo, one display) · [[scarab]] (S.C.A.R.A.B., six legs without servos) · [[Lazaro]] (P12, the RL get-up robot) · [[olivaw-proto]] · [[olivaw-drive]] · [[olivaw-battery]] · [[olivaw-lidar-pump]] · [[olivaw-board-esp32]] · [[Hub ingest and SLAM worker]]
 
 ## Doing things
 
@@ -43,7 +43,7 @@ Start with [[Do and Don't]] — the rules — and [[Roadmap]] — where each pha
 
 ## Why things are the way they are
 
-- Decisions: [[2026-09-05 esp-hal no_std over ESP-IDF]] · [[2026-09-05 esp-hal 1.1 line, not 1.2]] · [[2026-09-05 BLE GATT over Bluetooth SPP]] · [[2026-09-05 Embedded rumqttd broker]] · [[2026-09-05 React dashboard plus rerun]] · [[2026-09-05 Per-mille text drive frames]] · [[2026-09-05 One repo per piece]] · [[2026-09-06 Fleet-ops design language]] · [[2026-11-27 Fixed-point policies on the S2]] · [[2026-12-24 One log for simulation and robot]]
+- Decisions: [[2026-09-05 esp-hal no_std over ESP-IDF]] · [[2026-09-05 esp-hal 1.1 line, not 1.2]] · [[2026-09-05 BLE GATT over Bluetooth SPP]] · [[2026-09-05 Embedded rumqttd broker]] · [[2026-09-05 React dashboard plus rerun]] · [[2026-09-05 Per-mille text drive frames]] · [[2026-09-05 One repo per piece]] · [[2026-09-06 Fleet-ops design language]] · [[2026-11-27 Fixed-point policies on the S2]] · [[2026-12-24 One log for simulation and robot]] · [[2027-01-01 One desk software, several bodies]]
 - Principles: see [[Do and Don't]] · [[Simulated is not measured]] · [[Two calculations before you believe one]]
 - Raw lessons waiting to be compiled: `Inbox/`
 
@@ -57,4 +57,5 @@ Start with [[Do and Don't]] — the rules — and [[Roadmap]] — where each pha
 | `olivaw-dashboard` | React ops view | `pnpm verify` |
 | `olivaw-twin` | simulator, recorder, viewer for every robot | `scripts/verify.sh` |
 | `buho` | USB desk owl: body, firmware, daemon, SDK | `scripts/verify.sh` |
+| `scarab` | six-legged walker without servos: linkage, CAD, prints, manual | `scripts/verify.sh` |
 | `olivaw-lidar` / `olivaw-slam` / `olivaw-cli` | the older libraries the above build on | their own READMEs |

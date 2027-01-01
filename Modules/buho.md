@@ -4,7 +4,7 @@ type: module
 status: draft
 tags: [module, robot, desk, sdk, usb]
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2027-01-01
 source: [buho]
 ---
 # buho
@@ -31,6 +31,8 @@ simulated on 2026-12-25; nothing is printed, flashed or measured yet.
 - **`lsappinfo -only StatusLabel` prints nothing on macOS 27.3.** `-long` has the badge number.
 - **Claude Code reports that it asks for permission, not that you gave it.** The owl keeps asking until the command
   ends or it is patted.
+- **One software, several bodies.** A smaller robot with one display and one servo runs the same code, built with
+  its own numbers: [[2027-01-01 One desk software, several bodies]].
 - **Rename early, then rebuild.** The STEP file and the PDF keep the old name inside until they are made again.
 
 ## Where the code lives
